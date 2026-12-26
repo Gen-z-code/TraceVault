@@ -1,16 +1,103 @@
-# TraceVault — OSINT & Digital Investigation Toolkit
+<div align="center">
+
+<img src="assets/brand/logo.svg" alt="TraceVault logo" width="96">
+
+# TraceVault
+
+### OSINT &amp; Digital Investigation Toolkit
 
 **Investigate. Correlate. Preserve.**
 
-TraceVault is a local-first, offline desktop application for organising digital investigations: cases, a read-only evidence vault with hashing and chain of custody, analysis of logs, network captures, emails, documents and Android artifacts, OSINT notes, IOCs, a timeline, a relationship graph and reports.
+A local-first, offline desktop app for authorized investigations: cases, a read-only evidence vault, chain of custody, log, PCAP, email and document analysis, IOCs, a timeline, a relationship graph and reports. All of it runs on your machine.
 
-- **Offline.** The application makes no network requests: no cloud services, no external lookup APIs, no telemetry, no AI integrations and no CDN assets. All data stays in a workspace folder you choose. On Windows, the Microsoft WebView2 runtime that draws the UI was observed making one connection of its own; see [IMPLEMENTATION_STATUS.md](IMPLEMENTATION_STATUS.md), step 20.
-- **Evidence-safe.** Imported files are copied into a content-addressed, read-only vault and hashed in the same pass. Originals are never modified. Parsers read bytes only and never execute content.
-- **Accountable.** Every change is written to a hash-chained audit log. Evidence movements go to a separate hash-chained chain of custody, and both chains can be verified at any time.
+[![Release](https://img.shields.io/github/v/release/Gen-z-code/TraceVault?include_prereleases&label=release)](https://github.com/Gen-z-code/TraceVault/releases/tag/v0.1.0)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
+![Windows 11](https://img.shields.io/badge/Windows%2011-tested-0078D6?logo=windows)
+![Linux](https://img.shields.io/badge/Linux-container--tested-FCC624?logo=linux&logoColor=black)
+![Tauri 2](https://img.shields.io/badge/Tauri-2-24C8DB?logo=tauri)
 
-> Status: **0.1.0 pre-release, 2026-12-26** ([download](https://github.com/Gen-z-code/TraceVault/releases/tag/v0.1.0); unsigned installers, verify with `SHA256SUMS.txt`). Tested on Windows 11 (x86_64). Linux packages (`.deb`, `.rpm`, AppImage) were built and tested only inside Docker containers on a virtual X display (Xvfb), not on a Linux desktop: tests pass, and the packages install, launch, render and uninstall. The full workflow has not been run on Linux. See [IMPLEMENTATION_STATUS.md](IMPLEMENTATION_STATUS.md) for what was verified and how, and [KNOWN_LIMITATIONS.md](KNOWN_LIMITATIONS.md) for limitations.
+[Download](#download) · [Screenshots](#screenshots) · [Modules](#modules) · [Build from source](#development-setup) · [Known limitations](KNOWN_LIMITATIONS.md) · [Security](SECURITY.md)
 
-TraceVault organises evidence and records your analysis. It does not establish identity, and it does not decide legal admissibility. A matching username, for example, is not proof that two accounts belong to the same person.
+<br>
+
+<img src="docs/screenshots/02-dashboard.png" alt="TraceVault dashboard with synthetic demo data" width="900">
+
+</div>
+
+## Why TraceVault
+
+| | |
+|---|---|
+| 🔒 **Offline by design** | No network requests from the app: no cloud, no external lookup APIs, no telemetry, no AI, no CDN. Your data stays in a workspace folder you choose. On Windows, the Microsoft WebView2 runtime that draws the UI opens one connection of its own; see [step 20](IMPLEMENTATION_STATUS.md). |
+| 🧾 **Evidence-safe** | Imported files are copied into a content-addressed, read-only vault and hashed in the same pass. Originals are never modified, and parsers never execute content. |
+| ⛓️ **Accountable** | Every change goes into a hash-chained audit log, and evidence movements into a separate hash-chained chain of custody. You can verify both chains at any time. |
+| 🧪 **Honest about results** | No fabricated findings. The graph has no inferred links: every relationship cites evidence or is marked as a hypothesis. Email authentication results are shown *as recorded* in the headers. |
+
+> TraceVault organises evidence and records your analysis. It does not establish identity or legal admissibility. For example, a matching username is a lead, not proof that two accounts belong to the same person. Use it only for investigations you are authorized to conduct.
+
+## Screenshots
+
+All screenshots are from the real application, taken with **synthetic** demo data (reserved IP ranges, `.test` domains and fictional people).
+
+<table>
+<tr>
+<td align="center" width="50%"><b>Evidence Vault</b><br><br><img src="docs/screenshots/04-evidence-vault.png" alt="Evidence Vault"></td>
+<td align="center" width="50%"><b>Relationship Graph</b><br><br><img src="docs/screenshots/13-graph.png" alt="Relationship Graph"></td>
+</tr>
+<tr>
+<td align="center" width="50%"><b>Unified Timeline</b><br><br><img src="docs/screenshots/12-timeline.png" alt="Unified Timeline"></td>
+<td align="center" width="50%"><b>Reports</b><br><br><img src="docs/screenshots/15-reports.png" alt="Reports"></td>
+</tr>
+</table>
+
+<details>
+<summary><b>More screenshots</b></summary>
+<br>
+<table>
+<tr>
+<td align="center" width="50%"><b>Case detail</b><br><br><img src="docs/screenshots/03-case-detail.png" alt="Case detail"></td>
+<td align="center" width="50%"><b>Chain of Custody</b><br><br><img src="docs/screenshots/14-custody.png" alt="Chain of Custody"></td>
+</tr>
+<tr>
+<td align="center" width="50%"><b>Security Logs</b><br><br><img src="docs/screenshots/09-logs.png" alt="Security Logs"></td>
+<td align="center" width="50%"><b>Network Capture (PCAP)</b><br><br><img src="docs/screenshots/10-network.png" alt="Network Capture (PCAP)"></td>
+</tr>
+<tr>
+<td align="center" width="50%"><b>Email &amp; Headers</b><br><br><img src="docs/screenshots/email.png" alt="Email &amp; Headers"></td>
+<td align="center" width="50%"><b>IOC Manager</b><br><br><img src="docs/screenshots/11-ioc.png" alt="IOC Manager"></td>
+</tr>
+<tr>
+<td align="center" width="50%"><b>OSINT Workspace</b><br><br><img src="docs/screenshots/08-osint.png" alt="OSINT Workspace"></td>
+<td align="center" width="50%"><b>Metadata Analyzer</b><br><br><img src="docs/screenshots/06-metadata.png" alt="Metadata Analyzer"></td>
+</tr>
+<tr>
+<td align="center" width="50%"><b>Document Analyzer</b><br><br><img src="docs/screenshots/documents.png" alt="Document Analyzer"></td>
+<td align="center" width="50%"><b>Android Workspace</b><br><br><img src="docs/screenshots/android.png" alt="Android Workspace"></td>
+</tr>
+<tr>
+<td align="center" width="50%"><b>Notes &amp; Research</b><br><br><img src="docs/screenshots/notes.png" alt="Notes &amp; Research"></td>
+<td align="center" width="50%"><b>Global Search</b><br><br><img src="docs/screenshots/search.png" alt="Global Search"></td>
+</tr>
+<tr>
+<td align="center" width="50%"><b>Encrypted Backup</b><br><br><img src="docs/screenshots/17-backup.png" alt="Encrypted Backup"></td>
+<td align="center" width="50%"><b>Welcome screen</b><br><br><img src="docs/screenshots/01-welcome.png" alt="Welcome screen"></td>
+</tr>
+</table>
+</details>
+
+## Download
+
+**[TraceVault 0.1.0 (pre-release)](https://github.com/Gen-z-code/TraceVault/releases/tag/v0.1.0)**
+
+| Platform | File | Tested |
+|---|---|---|
+| Windows x64, per user | `TraceVault_0.1.0_x64-setup.exe` | ✅ Install, launch and uninstall on Windows 11 |
+| Windows x64, all users | `TraceVault_0.1.0_x64_en-US.msi` | ✅ Install, launch and uninstall on Windows 11 (needs admin) |
+| Debian / Ubuntu x64 | `TraceVault_0.1.0_amd64.deb` | ⚠️ Containers only (Ubuntu 22.04) |
+| Fedora / RHEL x64 | `TraceVault-0.1.0-1.x86_64.rpm` | ⚠️ Containers only (Fedora 41) |
+| Linux x64 | `TraceVault_0.1.0_amd64.AppImage` | ⚠️ Containers only |
+
+> **Unsigned pre-release.** Windows SmartScreen may warn on first run. Check each download against `SHA256SUMS.txt` from the release page. Tested on Windows 11 only; Windows 10 has not been tested. Linux was built and tested only in Docker containers on a virtual display, not on a Linux desktop. [IMPLEMENTATION_STATUS.md](IMPLEMENTATION_STATUS.md) records what was verified, and [KNOWN_LIMITATIONS.md](KNOWN_LIMITATIONS.md) the known gaps.
 
 ## Modules
 
@@ -36,11 +123,6 @@ TraceVault organises evidence and records your analysis. It does not establish i
 | Backup & Restore | Encrypted backups (Argon2id + XChaCha20-Poly1305); verify and preview; restore only into an empty folder |
 | Settings / Diagnostics | Profile, theme, limits, optional app lock (Argon2id); health checks, jobs, storage |
 
-Screenshots of the running app are in [docs/screenshots/](docs/screenshots/). They were captured from the real application during the acceptance run, using synthetic demo data.
-
-## Install
-
-There are no published releases. To build an installer yourself, see [Build release packages](#build-release-packages).
 
 ## Development setup
 
@@ -54,7 +136,7 @@ Prerequisites (details in [DEVELOPMENT.md](DEVELOPMENT.md)):
 Install the development dependencies:
 
 ```bash
-git clone <your local copy> TraceVault   # or unpack the source folder
+git clone https://github.com/Gen-z-code/TraceVault.git
 cd TraceVault
 npm install
 ```
