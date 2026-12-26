@@ -1,0 +1,4 @@
+package:/data/app/~~synthA==/com.example.notes-1/base.apk=com.example.notes uid:10123 installer=com.android.vending
+package:/data/app/~~synthB==/com.example.flashlight.pro-2/base.apk=com.example.flashlight.pro uid:10145 installer=com.example.sideloader
+package:/system/app/Settings/Settings.apk=com.android.settings uid:1000
+package:/system/priv-app/Phone/Phone.apk=com.android.phone uid:1001

@@ -1,0 +1,5 @@
+type,value,confidence,description,source,tags
+domain,malware-c2.test,high,Synthetic C2 domain,fixture,phishing;c2
+ipv4,203.0.113.50,medium,SSH brute force source (synthetic),fixture,bruteforce
+ipv4,203.0.113.80,high,Payment portal host (synthetic),fixture,phishing
+,44d88612fea8a8f36de82e1278abb02f,low,Hash referenced in document (synthetic),fixture,

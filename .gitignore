@@ -1,0 +1,49 @@
+# Dependencies & build output
+node_modules/
+dist/
+src-tauri/target/
+src-tauri/gen/schemas/
+*.tsbuildinfo
+coverage/
+
+# Local workspaces, evidence and generated artifacts — never commit investigation data
+*.tvbak
+*.tvbak.enc
+workspace/
+workspaces/
+evidence/
+reports/
+backups/
+*.sqlite
+*.sqlite3
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+!tests/fixtures/**/*.db
+
+# Logs and diagnostics
+logs/
+*.log
+!tests/fixtures/**/*.log
+tracevault-diagnostics-*.json
+
+# Secrets and local config
+.env
+.env.*
+*.pem
+*.key
+.claude/settings.local.json
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json
+.idea/
+
+# cargo-fuzz outputs (the curated seed corpus in src-tauri/fuzz/corpus is committed)
+src-tauri/fuzz/target/
+src-tauri/fuzz/artifacts/
+src-tauri/fuzz/coverage/
+src-tauri/fuzz/corpus-work/

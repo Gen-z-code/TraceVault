@@ -1,0 +1,4 @@
+finding_type,value,title,description,classification,confidence,tags
+domain,malware-c2.test,Phishing domain,Domain appears in the phishing email and document (synthetic).,observation,medium,phishing
+ip,203.0.113.80,Portal server,Resolved from update.malware-c2.test in the capture (synthetic).,verified_fact,high,infrastructure
+username,synth_collector,Handle on a forum,Same handle seen on two synthetic sites; identity NOT established.,unverified,low,handle

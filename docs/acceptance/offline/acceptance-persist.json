@@ -1,0 +1,13 @@
+{
+  "phase": "persist",
+  "at": "2026-12-25T08:59:18.003Z",
+  "results": [
+    {
+      "step": 19,
+      "title": "Restart the application and verify persistence",
+      "status": "pass",
+      "detail": "after restart: {\"cases\":1,\"evidence\":10,\"findings\":4,\"indicators\":6,\"timeline\":36} identical to before; audit chain OK",
+      "ms": 6760
+    }
+  ]
+}

@@ -1,0 +1,126 @@
+﻿{
+    "observed_at":  "2026-12-25T08:58:49.2811282Z",
+    "duration_seconds":  200,
+    "interval_seconds":  1,
+    "samples":  121,
+    "root_pid":  6508,
+    "processes":  [
+                      {
+                          "pid":  8584,
+                          "name":  "msedgewebview2.exe [gpu-process]"
+                      },
+                      {
+                          "pid":  20704,
+                          "name":  "msedgewebview2.exe [browser]"
+                      },
+                      {
+                          "pid":  6508,
+                          "name":  "tracevault.exe [app]"
+                      },
+                      {
+                          "pid":  14428,
+                          "name":  "msedgewebview2.exe [gpu-process]"
+                      },
+                      {
+                          "pid":  12164,
+                          "name":  "msedgewebview2.exe [renderer]"
+                      },
+                      {
+                          "pid":  14304,
+                          "name":  "msedgewebview2.exe [crashpad-handler]"
+                      },
+                      {
+                          "pid":  12176,
+                          "name":  "msedgewebview2.exe [renderer]"
+                      },
+                      {
+                          "pid":  9552,
+                          "name":  "msedgewebview2.exe [utility/network.mojom.NetworkService]"
+                      },
+                      {
+                          "pid":  1920,
+                          "name":  "msedgewebview2.exe [utility/storage.mojom.StorageService]"
+                      }
+                  ],
+    "tcp_non_loopback":  [
+
+                         ],
+    "tcp_loopback_or_listening":  [
+                                      {
+                                          "remote":  "127.0.0.1:53528",
+                                          "local":  "127.0.0.1:9222",
+                                          "state":  "Established",
+                                          "pid":  20704,
+                                          "process":  "msedgewebview2.exe [browser]",
+                                          "loopback":  true,
+                                          "first_seen":  "2026-12-25T08:55:34.6053581Z"
+                                      },
+                                      {
+                                          "remote":  "0.0.0.0:0",
+                                          "local":  "127.0.0.1:9222",
+                                          "state":  "Listen",
+                                          "pid":  20704,
+                                          "process":  "msedgewebview2.exe [browser]",
+                                          "loopback":  true,
+                                          "first_seen":  "2026-12-25T08:55:30.9816558Z"
+                                      },
+                                      {
+                                          "remote":  "127.0.0.1:53527",
+                                          "local":  "127.0.0.1:9222",
+                                          "state":  "Established",
+                                          "pid":  20704,
+                                          "process":  "msedgewebview2.exe [browser]",
+                                          "loopback":  true,
+                                          "first_seen":  "2026-12-25T08:55:32.7481130Z"
+                                      },
+                                      {
+                                          "remote":  "127.0.0.1:53531",
+                                          "local":  "127.0.0.1:9222",
+                                          "state":  "Established",
+                                          "pid":  20704,
+                                          "process":  "msedgewebview2.exe [browser]",
+                                          "loopback":  true,
+                                          "first_seen":  "2026-12-25T08:56:50.4735474Z"
+                                      },
+                                      {
+                                          "remote":  "127.0.0.1:53530",
+                                          "local":  "127.0.0.1:9222",
+                                          "state":  "Established",
+                                          "pid":  20704,
+                                          "process":  "msedgewebview2.exe [browser]",
+                                          "loopback":  true,
+                                          "first_seen":  "2026-12-25T08:56:50.4735474Z"
+                                      },
+                                      {
+                                          "remote":  "127.0.0.1:53524",
+                                          "local":  "127.0.0.1:9222",
+                                          "state":  "Established",
+                                          "pid":  20704,
+                                          "process":  "msedgewebview2.exe [browser]",
+                                          "loopback":  true,
+                                          "first_seen":  "2026-12-25T08:55:30.9656877Z"
+                                      },
+                                      {
+                                          "remote":  "127.0.0.1:53526",
+                                          "local":  "127.0.0.1:9222",
+                                          "state":  "Established",
+                                          "pid":  20704,
+                                          "process":  "msedgewebview2.exe [browser]",
+                                          "loopback":  true,
+                                          "first_seen":  "2026-12-25T08:55:32.7481130Z"
+                                      },
+                                      {
+                                          "remote":  "127.0.0.1:53523",
+                                          "local":  "127.0.0.1:9222",
+                                          "state":  "Established",
+                                          "pid":  20704,
+                                          "process":  "msedgewebview2.exe [browser]",
+                                          "loopback":  true,
+                                          "first_seen":  "2026-12-25T08:55:30.9816558Z"
+                                      }
+                                  ],
+    "udp_endpoints":  [
+
+                      ],
+    "verdict":  "no non-loopback TCP connections observed"
+}

@@ -1,0 +1,155 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/* Semantic tokens; components use these, never raw palette values. */
+@theme inline {
+  --color-bg: var(--tv-bg);
+  --color-panel: var(--tv-panel);
+  --color-panel-2: var(--tv-panel-2);
+  --color-raised: var(--tv-raised);
+  --color-line: var(--tv-line);
+  --color-line-strong: var(--tv-line-strong);
+  --color-fg: var(--tv-fg);
+  --color-fg-2: var(--tv-fg-2);
+  --color-muted: var(--tv-muted);
+  --color-accent: var(--tv-accent);
+  --color-accent-fg: var(--tv-accent-fg);
+  --color-accent-soft: var(--tv-accent-soft);
+  --color-cyan: var(--tv-cyan);
+  --color-ok: var(--tv-ok);
+  --color-warn: var(--tv-warn);
+  --color-danger: var(--tv-danger);
+  --color-info: var(--tv-info);
+  --font-sans: "Segoe UI Variable", "Segoe UI", system-ui, -apple-system, "Ubuntu", "Cantarell", "Noto Sans", sans-serif;
+  --font-mono: "Cascadia Mono", "Cascadia Code", Consolas, "DejaVu Sans Mono", "Liberation Mono", ui-monospace, monospace;
+}
+
+:root,
+[data-theme="dark"] {
+  color-scheme: dark;
+  --tv-bg: #070b10;
+  --tv-panel: #0c121a;
+  --tv-panel-2: #101822;
+  --tv-raised: #15202c;
+  --tv-line: #1c2a38;
+  --tv-line-strong: #2a3d50;
+  --tv-fg: #e6edf3;
+  --tv-fg-2: #b6c2cf;
+  --tv-muted: #7d8b99;
+  --tv-accent: #10b981;
+  --tv-accent-fg: #03140e;
+  --tv-accent-soft: rgba(16, 185, 129, 0.12);
+  --tv-cyan: #22d3ee;
+  --tv-ok: #34d399;
+  --tv-warn: #fbbf24;
+  --tv-danger: #f87171;
+  --tv-info: #60a5fa;
+}
+
+/* Light text colours keep at least 4.5:1 contrast on panels and on 10-15% tinted badge backgrounds (WCAG 1.4.3). */
+[data-theme="light"] {
+  color-scheme: light;
+  --tv-bg: #f4f6f8;
+  --tv-panel: #ffffff;
+  --tv-panel-2: #f8fafb;
+  --tv-raised: #eef2f5;
+  --tv-line: #e1e6eb;
+  --tv-line-strong: #c9d1d9;
+  --tv-fg: #0f1720;
+  --tv-fg-2: #33414f;
+  --tv-muted: #56626e;
+  --tv-accent: #036c4f;
+  --tv-accent-fg: #ffffff;
+  --tv-accent-soft: rgba(3, 108, 79, 0.1);
+  --tv-cyan: #0a6580;
+  --tv-ok: #036c4f;
+  --tv-warn: #9a4508;
+  --tv-danger: #b11b1b;
+  --tv-info: #1d4ed8;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--tv-bg);
+  color: var(--tv-fg);
+  font-family: var(--font-sans);
+  font-size: 13.5px;
+  -webkit-font-smoothing: antialiased;
+  overflow: hidden;
+}
+
+::selection {
+  background: rgba(34, 211, 238, 0.3);
+}
+
+*:focus-visible {
+  outline: 2px solid var(--tv-cyan);
+  outline-offset: 1px;
+  border-radius: 4px;
+}
+
+/* Thin scrollbars that fit the theme. */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--tv-line-strong) transparent;
+}
+
+.mono {
+  font-family: var(--font-mono);
+  font-variant-ligatures: none;
+}
+
+.hl-mark {
+  background: rgba(251, 191, 36, 0.28);
+  color: inherit;
+  border-radius: 2px;
+  padding: 0 1px;
+}
+
+.bg-grid {
+  background-image:
+    linear-gradient(var(--tv-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--tv-line) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+[data-reduced-motion="true"] *,
+[data-reduced-motion="true"] *::before,
+[data-reduced-motion="true"] *::after {
+  animation-duration: 0.001ms !important;
+  transition-duration: 0.001ms !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* Safe Markdown rendering (notes): constrained typography, no raw HTML. */
+.prose-tv h1 { font-size: 1.35rem; font-weight: 650; margin: 0.8em 0 0.4em; }
+.prose-tv h2 { font-size: 1.15rem; font-weight: 650; margin: 0.8em 0 0.4em; }
+.prose-tv h3 { font-size: 1rem; font-weight: 650; margin: 0.7em 0 0.3em; }
+.prose-tv p { margin: 0.45em 0; line-height: 1.6; }
+.prose-tv ul, .prose-tv ol { padding-left: 1.4em; margin: 0.4em 0; }
+.prose-tv ul { list-style: disc; }
+.prose-tv ol { list-style: decimal; }
+.prose-tv li { margin: 0.15em 0; }
+.prose-tv code { font-family: var(--font-mono); background: var(--tv-raised); padding: 0.1em 0.35em; border-radius: 4px; font-size: 0.92em; }
+.prose-tv pre { background: var(--tv-raised); padding: 0.7em; border-radius: 6px; overflow-x: auto; }
+.prose-tv pre code { background: none; padding: 0; }
+.prose-tv blockquote { border-left: 3px solid var(--tv-line-strong); padding-left: 0.8em; color: var(--tv-fg-2); }
+.prose-tv table { border-collapse: collapse; margin: 0.5em 0; }
+.prose-tv th, .prose-tv td { border: 1px solid var(--tv-line); padding: 0.25em 0.55em; }
+.prose-tv a { color: var(--tv-cyan); text-decoration: underline; cursor: default; }
+.prose-tv input[type="checkbox"] { margin-right: 0.4em; }

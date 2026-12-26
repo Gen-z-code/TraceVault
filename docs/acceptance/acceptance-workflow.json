@@ -1,0 +1,132 @@
+{
+  "phase": "workflow",
+  "at": "2026-12-25T13:01:01.903Z",
+  "results": [
+    {
+      "step": 1,
+      "title": "Launch TraceVault",
+      "status": "pass",
+      "detail": "TraceVault 0.1.0 on windows x86_64, offline=true",
+      "ms": 663
+    },
+    {
+      "step": 2,
+      "title": "Create a local workspace",
+      "status": "pass",
+      "detail": "T:\\demo",
+      "ms": 2593
+    },
+    {
+      "step": 3,
+      "title": "Create an investigation case",
+      "status": "pass",
+      "detail": "TV-2026-B1VD6Z",
+      "ms": 2522
+    },
+    {
+      "step": 4,
+      "title": "Import synthetic evidence files",
+      "status": "pass",
+      "detail": "10 files imported read-only into the vault; duplicate re-import refused",
+      "ms": 675
+    },
+    {
+      "step": 5,
+      "title": "Calculate their hashes",
+      "status": "pass",
+      "detail": "auth.log SHA-256 bc66b88ba226be9c… matches an independent re-hash; sha256/sha512/sha1/md5 stored",
+      "ms": 4223
+    },
+    {
+      "step": 6,
+      "title": "Extract supported metadata",
+      "status": "pass",
+      "detail": "JPEG: SynthCam TV-1000, 2 timestamp(s); DOCX author \"J. Synthetic\"",
+      "ms": 2177
+    },
+    {
+      "step": 7,
+      "title": "Verify evidence integrity",
+      "status": "pass",
+      "detail": "10/10 items re-hashed and match",
+      "ms": 76
+    },
+    {
+      "step": 8,
+      "title": "Add OSINT research findings",
+      "status": "pass",
+      "detail": "1 manual + 3 imported findings; username caveat shown (1 username finding)",
+      "ms": 1935
+    },
+    {
+      "step": 9,
+      "title": "Import synthetic security logs",
+      "status": "pass",
+      "detail": "auth.log: linux_auth, 13/13 parsed, 4 finding(s), assumed year 2024; access.log: apache, 9 parsed, 0 finding(s)",
+      "ms": 23147
+    },
+    {
+      "step": 10,
+      "title": "Import a sample authorized network capture",
+      "status": "pass",
+      "detail": "20 packets, 4 conversations, 4 DNS records, malformed=0",
+      "ms": 3385
+    },
+    {
+      "step": 11,
+      "title": "Create and match local IOCs",
+      "status": "pass",
+      "detail": "created update.malware-c2.test (domain); CSV +4, STIX +1; 6 indicators → 26 matches {\"log\":16,\"email\":1,\"pcap\":6,\"document\":3}; exported 6 as STIX 2.1",
+      "ms": 2952
+    },
+    {
+      "step": 12,
+      "title": "Build an investigation timeline",
+      "status": "pass",
+      "detail": "36 events across metadata, evidence, log, network, investigator, email, osint, android; CSV export 36 rows",
+      "ms": 2187
+    },
+    {
+      "step": 13,
+      "title": "Create evidence-backed graph relationships",
+      "status": "pass",
+      "detail": "18 nodes, 2 evidence-backed edges; an edge without evidence or hypothesis reasoning was rejected",
+      "ms": 4562
+    },
+    {
+      "step": 14,
+      "title": "Verify the chain of custody",
+      "status": "pass",
+      "detail": "custody chain OK (30 events, head 6a8eba0391ab…); audit chain OK (46 entries)",
+      "ms": 3768
+    },
+    {
+      "step": 15,
+      "title": "Generate a professional PDF report",
+      "status": "pass",
+      "detail": "RPT-8AYQAJA60S9H: 19 sections, 102,369 bytes, stored hash verified",
+      "ms": 5392
+    },
+    {
+      "step": 16,
+      "title": "Export a redacted report",
+      "status": "pass",
+      "detail": "RPT-W59NV5ZP2GFC (PDF) and RPT-A5W2J5GRJECB (HTML) redacted: {\"emails\":true,\"file_paths\":true,\"ips\":true,\"phones\":true,\"terms\":2}; scanned output contains none of the redacted values",
+      "ms": 186
+    },
+    {
+      "step": 17,
+      "title": "Create a backup",
+      "status": "pass",
+      "detail": "encrypted backup 15 files, 344,301 bytes; verified (15 files, db ok); wrong passphrase rejected",
+      "ms": 3602
+    },
+    {
+      "step": 18,
+      "title": "Restore the backup into a separate workspace",
+      "status": "pass",
+      "detail": "restored to T:\\restored: 1 case, 10 evidence (all re-verified), 4 findings, custody chain OK; original workspace untouched and reopened",
+      "ms": 582
+    }
+  ]
+}

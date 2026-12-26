@@ -1,0 +1,90 @@
+[package]
+name = "tracevault-fuzz"
+version = "0.0.0"
+publish = false
+edition = "2021"
+description = "libFuzzer targets for TraceVault's parsers (run with cargo-fuzz on nightly Rust)."
+
+[package.metadata]
+cargo-fuzz = true
+
+[dependencies]
+libfuzzer-sys = "0.4"
+tracevault = { path = "..", features = ["fuzzing"] }
+
+# Keep this crate out of any parent workspace.
+[workspace]
+members = ["."]
+
+[profile.release]
+debug = 1
+
+[[bin]]
+name = "pcap"
+path = "fuzz_targets/pcap.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "email"
+path = "fuzz_targets/email.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "logs"
+path = "fuzz_targets/logs.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "zip"
+path = "fuzz_targets/zip.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "documents"
+path = "fuzz_targets/documents.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "metadata"
+path = "fuzz_targets/metadata.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "android"
+path = "fuzz_targets/android.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "ioc_osint"
+path = "fuzz_targets/ioc_osint.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "text_formats"
+path = "fuzz_targets/text_formats.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "backup"
+path = "fuzz_targets/backup.rs"
+test = false
+doc = false
+bench = false

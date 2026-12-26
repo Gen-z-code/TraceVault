@@ -1,0 +1,12 @@
+{
+  "type": "bundle",
+  "id": "bundle--6f1c2c3e-0000-4000-8000-000000000001",
+  "objects": [
+    {"type": "indicator", "spec_version": "2.1", "id": "indicator--6f1c2c3e-0000-4000-8000-000000000002",
+     "created": "2024-03-04T00:00:00.000Z", "modified": "2024-03-04T00:00:00.000Z", "name": "Synthetic C2 resolver",
+     "pattern": "[domain-name:value = 'update.malware-c2.test']", "pattern_type": "stix", "valid_from": "2024-03-04T00:00:00Z"},
+    {"type": "indicator", "spec_version": "2.1", "id": "indicator--6f1c2c3e-0000-4000-8000-000000000003",
+     "created": "2024-03-04T00:00:00.000Z", "modified": "2024-03-04T00:00:00.000Z", "name": "Synthetic scanner",
+     "pattern": "[ipv4-addr:value = '192.0.2.99']", "pattern_type": "stix", "valid_from": "2024-03-04T00:00:00Z"}
+  ]
+}

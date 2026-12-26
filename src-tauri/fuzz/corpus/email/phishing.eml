@@ -1,0 +1,30 @@
+Received: from mx.example.org (mx.example.org [198.51.100.40])
+	by mail.recipient.test with ESMTPS id ABC123; Mon, 4 Mar 2024 09:15:07 +0000
+Received: from sender-host.malware-c2.test (unknown [203.0.113.66])
+	by mx.example.org with ESMTP id XYZ789; Mon, 4 Mar 2024 09:15:02 +0000
+Authentication-Results: mail.recipient.test; spf=fail smtp.mailfrom=billing@example-payments.test; dkim=none; dmarc=fail header.from=example-payments.test
+From: "Accounts Team <accounts@bank.example>" <billing@example-payments.test>
+Reply-To: collect@malware-c2.test
+To: Alex Analyst <alex@recipient.test>
+Subject: Overdue invoice 2024-0042 - action required
+Date: Mon, 4 Mar 2024 09:14:58 +0000
+Message-ID: <synthetic-0042@example-payments.test>
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="BOUNDARY42"
+
+--BOUNDARY42
+Content-Type: text/plain; charset=utf-8
+
+Dear customer,
+
+Your invoice is overdue. Pay now at hxxp://pay.malware-c2.test/inv?id=42 or
+http://203.0.113.80/login to avoid suspension.
+
+Accounts Team
+--BOUNDARY42
+Content-Type: application/pdf; name="invoice-0042.pdf"
+Content-Disposition: attachment; filename="invoice-0042.pdf.exe"
+Content-Transfer-Encoding: base64
+
+SW52b2ljZSAyMDI0LTAwNDIgKHN5bnRoZXRpYykKQW1vdW50IGR1ZTogMSwyNTAuMDAK
+--BOUNDARY42--

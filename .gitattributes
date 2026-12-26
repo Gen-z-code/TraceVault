@@ -1,0 +1,9 @@
+# Normalise text files to LF in the repository.
+* text=auto
+# Shell scripts must keep LF on every checkout (they run inside Linux containers).
+*.sh text eol=lf
+# Test fixtures and fuzz seeds are byte-exact inputs (tests check hashes and parse
+# offsets), so Git must never convert their line endings.
+tests/fixtures/** -text
+src-tauri/fuzz/corpus/** -text
+src-tauri/fuzz/regressions/** -text
