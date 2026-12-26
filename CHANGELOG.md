@@ -4,9 +4,13 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+## [0.1.0] - 2026-12-26 (pre-release)
+
+First public pre-release: [GitHub release v0.1.0](https://github.com/Gen-z-code/TraceVault/releases/tag/v0.1.0). The installers and packages are unsigned, and the Linux packages were tested in containers only.
+
 ### Added
 - Linux build in Docker (`scripts/linux-docker-build.sh`). The `.deb`, `.rpm` and AppImage are built on Ubuntu 22.04 and smoke-tested in containers.
-- Initial implementation of TraceVault 0.1.0 (not yet released):
+- Initial implementation of TraceVault 0.1.0:
   - Workspaces with SQLite (versioned migrations, FTS5), onboarding, investigator profile, optional application lock (Argon2id).
   - Case management with `TV-YYYY-XXXXXX` IDs, statuses, archiving (read-only), tags.
   - Evidence vault: single-pass copy + SHA-256/SHA-512 (optional MD5/SHA-1), content-addressed read-only storage, re-verification, safe preview, export with custody record.

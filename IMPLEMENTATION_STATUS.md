@@ -1,4 +1,4 @@
-# Implementation status — TraceVault 0.1.0 (unreleased)
+# Implementation status — TraceVault 0.1.0 (pre-release, 2026-12-26)
 
 Last updated: 2026-12-26. Platform tested: Windows 11 Home 10.0.26300, x86_64, WebView2 159.0.4402.55. **Linux: built and smoke-tested in Docker containers only** (2026-12-26; see below).
 
